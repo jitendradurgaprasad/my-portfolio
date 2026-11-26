@@ -20,28 +20,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Stylesheet -->
+  <!-- Custom Animations & Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-bright text-slate-800 antialiased font-sans">
+<body class="bg-white text-slate-800 antialiased font-sans selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Top Reading Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 z-[60] transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Soft Bright Ambient Gradient Blobs -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+  </div>
 
   <!-- Ambient Light Geometric Background Canvas -->
   <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
 
   <!-- Navigation Bar -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 backdrop-blur-md bg-white/85 border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3.5 backdrop-blur-xl bg-white/85 border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
       
       <!-- Brand Logo -->
-      <a href="#hero" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+      <a href="#hero" class="flex items-center gap-3 group no-underline shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-heading font-bold text-base shadow-md shadow-blue-500/20 group-hover:scale-105 group-hover:rotate-3 transition-transform">
           JP
         </div>
         <div>
-          <div class="font-bold text-slate-900 tracking-tight leading-none text-base group-hover:text-blue-600 transition-colors">Jitendra Durga Prasad</div>
+          <div class="font-heading font-bold text-slate-900 tracking-tight leading-tight text-sm sm:text-base group-hover:text-blue-600 transition-colors">
+            Jitendra Durga Prasad
+          </div>
           <div class="text-[11px] font-mono text-slate-500 flex items-center gap-1.5 mt-0.5">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>AI/ML Engineer · Hyderabad</span>
@@ -50,47 +78,47 @@
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#about" class="nav-link hover:text-blue-600 transition-colors">About</a>
-        <a href="#projects" class="nav-link hover:text-blue-600 transition-colors">Projects</a>
-        <a href="#experience" class="nav-link hover:text-blue-600 transition-colors">Experience</a>
-        <a href="#certifications" class="nav-link hover:text-blue-600 transition-colors">Certifications</a>
-        <a href="#skills" class="nav-link hover:text-blue-600 transition-colors">Skills</a>
-        <a href="#hackathons" class="nav-link hover:text-blue-600 transition-colors">Achievements</a>
-        <a href="#contact" class="nav-link hover:text-blue-600 transition-colors">Contact</a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#about" class="nav-link no-underline hover:text-blue-600 transition-colors">About</a>
+        <a href="#projects" class="nav-link no-underline hover:text-blue-600 transition-colors">Projects</a>
+        <a href="#experience" class="nav-link no-underline hover:text-blue-600 transition-colors">Experience</a>
+        <a href="#certifications" class="nav-link no-underline hover:text-blue-600 transition-colors">Certifications</a>
+        <a href="#skills" class="nav-link no-underline hover:text-blue-600 transition-colors">Skills</a>
+        <a href="#hackathons" class="nav-link no-underline hover:text-blue-600 transition-colors">Achievements</a>
+        <a href="#contact" class="nav-link no-underline hover:text-blue-600 transition-colors">Contact</a>
       </nav>
 
       <!-- Action Buttons -->
-      <div class="hidden sm:flex items-center gap-3">
-        <a href="assets/Medisetti_Jitendra_Durga_Prasad_Resume.pdf" download="Medisetti_Jitendra_Durga_Prasad_Resume.pdf" class="btn-secondary text-xs uppercase tracking-wider font-semibold px-4 py-2 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 text-slate-700 hover:text-blue-600 transition-all flex items-center gap-2">
+      <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+        <a href="assets/Medisetti_Jitendra_Durga_Prasad_Resume.pdf" download="Medisetti_Jitendra_Durga_Prasad_Resume.pdf" class="no-underline text-xs uppercase tracking-wider font-semibold px-3.5 py-2 rounded-lg border border-slate-200 hover:border-blue-300 hover:bg-blue-50/60 text-slate-700 hover:text-blue-600 transition-all flex items-center gap-2">
           <i class="fa-solid fa-file-arrow-down text-blue-600"></i>
           <span>Download CV</span>
         </a>
-        <a href="#contact" class="btn-primary text-xs uppercase tracking-wider font-semibold px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 transition-all hover:shadow-lg hover:shadow-blue-500/30">
+        <a href="#contact" class="btn-shine no-underline text-xs uppercase tracking-wider font-semibold px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 transition-all hover:shadow-lg hover:shadow-blue-500/30">
           Get in Touch
         </a>
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-blue-600 p-2 focus:outline-none" aria-label="Toggle menu">
+      <button id="mobile-menu-btn" class="lg:hidden text-slate-700 hover:text-blue-600 p-2 rounded-lg hover:bg-slate-100 transition-colors focus:outline-none" aria-label="Toggle menu">
         <i class="fa-solid fa-bars text-xl"></i>
       </button>
     </div>
 
     <!-- Mobile Dropdown Navigation -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-lg border-b border-slate-200 px-6 py-4 space-y-3 transition-all">
-      <a href="#about" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link">About</a>
-      <a href="#projects" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link">Projects</a>
-      <a href="#experience" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link">Experience</a>
-      <a href="#certifications" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link">Certifications</a>
-      <a href="#skills" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link">Skills</a>
-      <a href="#hackathons" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link">Achievements</a>
-      <a href="#contact" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link">Contact</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-lg border-b border-slate-200 px-6 py-4 space-y-2 shadow-lg">
+      <a href="#about" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link no-underline">About</a>
+      <a href="#projects" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link no-underline">Projects</a>
+      <a href="#experience" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link no-underline">Experience</a>
+      <a href="#certifications" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link no-underline">Certifications</a>
+      <a href="#skills" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link no-underline">Skills</a>
+      <a href="#hackathons" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link no-underline">Achievements</a>
+      <a href="#contact" class="block py-2 text-slate-700 hover:text-blue-600 font-medium mobile-nav-link no-underline">Contact</a>
       <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
-        <a href="assets/Medisetti_Jitendra_Durga_Prasad_Resume.pdf" download class="w-full text-center py-2.5 rounded-lg border border-slate-200 text-slate-700 font-semibold text-sm">
+        <a href="assets/Medisetti_Jitendra_Durga_Prasad_Resume.pdf" download class="no-underline w-full text-center py-2.5 rounded-lg border border-slate-200 text-slate-700 font-semibold text-sm">
           <i class="fa-solid fa-file-arrow-down mr-2 text-blue-600"></i>Download CV
         </a>
-        <a href="#contact" class="w-full text-center py-2.5 rounded-lg bg-blue-600 text-white font-semibold text-sm">
+        <a href="#contact" class="no-underline w-full text-center py-2.5 rounded-lg bg-blue-600 text-white font-semibold text-sm">
           Get in Touch
         </a>
       </div>
@@ -98,77 +126,82 @@
   </header>
 
   <!-- Main Content Wrap -->
-  <main class="relative z-10 pt-24 sm:pt-28">
+  <main class="relative z-10 pt-20 sm:pt-24">
 
     <!-- HERO SECTION -->
-    <section id="hero" class="min-h-[90vh] flex items-center py-12 lg:py-20">
+    <section id="hero" class="min-h-[calc(100vh-5rem)] flex items-center py-10 lg:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          <!-- Hero Text (7 Cols) -->
-          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <!-- Hero Text (8 Cols - Main Focal Area) -->
+          <div class="lg:col-span-8 space-y-6 text-center lg:text-left hero-stagger">
             
             <!-- Availability Badge -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold shadow-xs">
-              <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 text-blue-700 text-xs font-semibold shadow-xs">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+              </span>
               <span>Available for AI/ML Internships & Engineering Roles</span>
             </div>
 
             <!-- Main Heading -->
-            <div class="space-y-2">
-              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-                Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600">Jitendra Durga Prasad</span>
+            <div class="space-y-3">
+              <h1 class="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                Hi, I'm <span class="animated-gradient-text">Medisetti Jitendra Durga Prasad</span>
               </h1>
-              <p class="text-xl sm:text-2xl font-semibold text-slate-700 font-heading">
-                AI/ML Engineer · Computer Vision & Full-Stack Systems
-              </p>
+              <div class="text-lg sm:text-2xl font-semibold text-slate-700 font-heading flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                <span>AI/ML Engineering Student</span>
+                <span class="text-slate-300">·</span>
+                <span id="role-rotator" class="text-blue-600 transition-opacity duration-300">Computer Vision & YOLOv8</span>
+              </div>
             </div>
 
             <!-- Meaningful Executive Description -->
             <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
               B.Tech CSE (AI & ML) candidate at MNR University (<span class="font-semibold text-slate-900">8.5 CGPA</span>). 
-              Specializing in scalable machine learning architectures, real-time computer vision with YOLOv8, 
-              and robust full-stack microservices in FastAPI and Next.js. Proven track record winning hackathons and delivering production-ready platforms.
+              Specializing in scalable machine learning architectures, real-time computer vision, 
+              and robust full-stack microservices in <span class="font-medium text-slate-800">FastAPI</span> and <span class="font-medium text-slate-800">Next.js</span>.
             </p>
 
-            <!-- Quick Metrics Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2 max-w-xl mx-auto lg:mx-0">
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-blue-300 transition-all">
-                <div class="text-2xl font-extrabold text-blue-600 font-mono">8.5</div>
-                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mt-0.5">CGPA (Year 1)</div>
+            <!-- Quick Metrics Grid with Animated Counters -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 py-1 max-w-2xl mx-auto lg:mx-0">
+              <div class="spotlight-card p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm hover:border-blue-300 hover:-translate-y-1 transition-all">
+                <div class="text-2xl font-extrabold text-blue-600 font-mono"><span class="counter" data-target="8.5" data-decimals="1">8.5</span></div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mt-1">CGPA (Year 1)</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-blue-300 transition-all">
-                <div class="text-2xl font-extrabold text-indigo-600 font-mono">5+</div>
-                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mt-0.5">Live AI Projects</div>
+              <div class="spotlight-card p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm hover:border-indigo-300 hover:-translate-y-1 transition-all">
+                <div class="text-2xl font-extrabold text-indigo-600 font-mono"><span class="counter" data-target="5" data-suffix="+">5+</span></div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mt-1">Live AI Projects</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-blue-300 transition-all">
-                <div class="text-2xl font-extrabold text-emerald-600 font-mono">50+</div>
-                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mt-0.5">LeetCode Solved</div>
+              <div class="spotlight-card p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm hover:border-emerald-300 hover:-translate-y-1 transition-all">
+                <div class="text-2xl font-extrabold text-emerald-600 font-mono"><span class="counter" data-target="50" data-suffix="+">50+</span></div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mt-1">LeetCode Solved</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-blue-300 transition-all">
+              <div class="spotlight-card p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm hover:border-amber-300 hover:-translate-y-1 transition-all">
                 <div class="text-2xl font-extrabold text-amber-600 font-mono">2nd</div>
-                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mt-0.5">Codexa Hackathon</div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mt-1">Codexa Hackathon</div>
               </div>
             </div>
 
             <!-- Call to Action Buttons -->
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-              <a href="#projects" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-500/25 transition-all hover:scale-102 flex items-center gap-2">
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a href="#projects" class="btn-shine no-underline px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-500/25 transition-all hover:-translate-y-0.5 flex items-center gap-2">
                 <span>Explore Featured Work</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
               </a>
-              <a href="assets/Medisetti_Jitendra_Durga_Prasad_Resume.pdf" target="_blank" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
+              <a href="assets/Medisetti_Jitendra_Durga_Prasad_Resume.pdf" target="_blank" class="no-underline px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5 flex items-center gap-2">
                 <i class="fa-solid fa-file-pdf text-red-500"></i>
-                <span>View Official Resume</span>
+                <span>View Resume</span>
               </a>
-              <div class="flex items-center gap-2 px-2">
-                <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-black hover:border-slate-400 hover:shadow-sm transition-all" title="GitHub Profile">
+              <div class="flex items-center gap-2 pl-1">
+                <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-slate-900 hover:border-slate-400 hover:-translate-y-0.5 shadow-xs transition-all" title="GitHub Profile">
                   <i class="fa-brands fa-github text-lg"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/medisetti-jitendra-durga-prasad-759a441b8" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:shadow-sm transition-all" title="LinkedIn Profile">
+                <a href="https://www.linkedin.com/in/medisetti-jitendra-durga-prasad-759a441b8" target="_blank" rel="noopener noreferrer" class="no-underline w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-blue-600 hover:border-blue-300 hover:-translate-y-0.5 shadow-xs transition-all" title="LinkedIn Profile">
                   <i class="fa-brands fa-linkedin-in text-lg"></i>
                 </a>
-                <a href="https://leetcode.com/u/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-amber-600 hover:border-amber-300 hover:shadow-sm transition-all" title="LeetCode Profile">
+                <a href="https://leetcode.com/u/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:text-amber-600 hover:border-amber-300 hover:-translate-y-0.5 shadow-xs transition-all" title="LeetCode Profile">
                   <i class="fa-solid fa-code text-base"></i>
                 </a>
               </div>
@@ -176,50 +209,41 @@
 
           </div>
 
-          <!-- Hero Image & Interactive Card (5 Cols) -->
-          <div class="lg:col-span-5 flex justify-center">
-            <div class="relative w-full max-w-sm sm:max-w-md">
+          <!-- Compact Refined Profile Card (4 Cols - Controlled Image Coverage) -->
+          <div class="lg:col-span-4 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[270px] sm:max-w-[290px]">
               
-              <!-- Ambient Glow -->
-              <div class="absolute -inset-4 bg-gradient-to-tr from-blue-400/20 to-indigo-300/20 rounded-3xl blur-2xl -z-10"></div>
+              <!-- Soft Ambient Halo -->
+              <div class="absolute -inset-3 bg-gradient-to-tr from-blue-400/20 via-indigo-300/20 to-sky-300/20 rounded-3xl blur-xl -z-10"></div>
               
-              <!-- Main Photo Card with 3D Tilt Wrapper -->
-              <div class="hero-photo-card bg-white p-3.5 rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 relative overflow-hidden transition-all duration-300 hover:shadow-2xl">
+              <!-- Compact Photo Card with 3D Tilt -->
+              <div class="hero-photo-card bg-white p-3 rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/60 relative transition-all duration-300">
                 
-                <!-- Profile Image -->
-                <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-slate-100">
-                  <img src="assets/profile.png" alt="Medisetti Jitendra Durga Prasad" class="w-full h-full object-cover object-top hover:scale-103 transition-transform duration-500">
-                  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
-                  
-                  <!-- Bottom Overlay Info -->
-                  <div class="absolute bottom-4 left-4 right-4 text-white">
-                    <div class="text-sm font-semibold tracking-wide flex items-center gap-2">
-                      <span>Hyderabad, Telangana</span>
-                      <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/80 font-mono">B.Tech 2025–29</span>
-                    </div>
-                    <div class="text-xs text-slate-200 font-light mt-0.5">MNR University · CSE (AI & ML)</div>
+                <!-- Compact Square-ish Image Frame -->
+                <div class="relative rounded-2xl overflow-hidden aspect-square bg-slate-100">
+                  <img src="assets/profile.png" alt="Medisetti Jitendra Durga Prasad" class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                  <div class="absolute bottom-3 left-3 right-3 text-white flex items-center justify-between">
+                    <span class="text-xs font-medium tracking-wide">Hyderabad, India</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-600/90 font-mono font-semibold">2025–29</span>
                   </div>
                 </div>
 
-                <!-- Floating Badge 1: IIT Bombay E-Cell -->
-                <div class="absolute -top-3 -right-3 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-md flex items-center gap-2 text-xs font-semibold text-slate-800 animate-float">
-                  <div class="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xs">
-                    <i class="fa-solid fa-award"></i>
+                <!-- Compact Credential Strip Below Image -->
+                <div class="pt-3 pb-1 px-1 space-y-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-semibold text-slate-800 flex items-center gap-1.5">
+                      <i class="fa-solid fa-award text-amber-500"></i>
+                      E-Cell IIT Bombay
+                    </span>
+                    <span class="text-[11px] font-mono text-slate-500">Ambassador</span>
                   </div>
-                  <div>
-                    <div class="leading-none text-[11px] text-slate-500 font-medium">Ambassador</div>
-                    <div class="leading-tight font-bold text-slate-800">E-Cell IIT Bombay</div>
-                  </div>
-                </div>
-
-                <!-- Floating Badge 2: Google & Microsoft Verified -->
-                <div class="absolute -bottom-3 -left-3 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-md flex items-center gap-2.5 text-xs font-semibold text-slate-800 animate-float-delayed">
-                  <div class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                    <i class="fa-solid fa-certificate"></i>
-                  </div>
-                  <div>
-                    <div class="leading-none text-[11px] text-slate-500 font-medium">Verified Credentials</div>
-                    <div class="leading-tight font-bold text-slate-800">Google & Microsoft AI</div>
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-semibold text-slate-800 flex items-center gap-1.5">
+                      <i class="fa-solid fa-certificate text-blue-600"></i>
+                      Google & Microsoft
+                    </span>
+                    <span class="text-[11px] font-mono text-emerald-600 font-semibold">Verified</span>
                   </div>
                 </div>
 
@@ -232,96 +256,96 @@
     </section>
 
     <!-- ABOUT SECTION -->
-    <section id="about" class="py-20 bg-slate-50/70 border-y border-slate-200/70">
+    <section id="about" class="py-20 bg-slate-50/80 border-y border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <div class="inline-block px-3 py-1 rounded-full bg-blue-100/70 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <div class="inline-block px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
             Professional Profile
           </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Bridging Theoretical AI with Real-World Engineering
           </h2>
           <p class="text-slate-600 mt-3 text-base sm:text-lg">
-            I build intelligent, production-grade applications that solve tangible problems — from satellite-based wildfire detection to flood high-ground routing and automated ATS systems.
+            Building intelligent, production-grade applications that solve tangible problems — from satellite wildfire telemetry to flood evacuation routing and automated ATS systems.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
           
           <!-- Pillar 1: AI & Vision -->
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all group">
-            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all group">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
               <i class="fa-solid fa-brain"></i>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">Computer Vision & Deep Learning</h3>
+            <h3 class="font-heading text-lg font-bold text-slate-900 mb-2.5">Computer Vision & Deep Learning</h3>
             <p class="text-slate-600 text-sm leading-relaxed">
-              Hands-on expertise developing custom YOLOv8 detection pipelines, human-in-the-loop annotation tools, OpenCV spatial processing, and MediaPipe landmark architectures.
+              Developing custom YOLOv8 detection pipelines, human-in-the-loop annotation tools, OpenCV spatial processing, and MediaPipe landmark architectures.
             </p>
-            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-mono text-slate-500">
-              <span class="px-2 py-0.5 rounded bg-slate-100">YOLOv8</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100">OpenCV</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100">Scikit-Learn</span>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-600">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">YOLOv8</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">OpenCV</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">Scikit-Learn</span>
             </div>
           </div>
 
           <!-- Pillar 2: Full-Stack & Microservices -->
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all group">
-            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all group" style="transition-delay: 100ms;">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
               <i class="fa-solid fa-server"></i>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">Backend Microservices & Next.js</h3>
+            <h3 class="font-heading text-lg font-bold text-slate-900 mb-2.5">Backend Microservices & Next.js</h3>
             <p class="text-slate-600 text-sm leading-relaxed">
-              Architecting resilient backends using FastAPI, async background workers, rate-limiting, and PostgreSQL schemas paired with responsive Next.js 14 & TypeScript frontends.
+              Architecting resilient backends using FastAPI, async crawl workers, rate-limiting, and PostgreSQL schemas paired with responsive Next.js 14 & TypeScript frontends.
             </p>
-            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-mono text-slate-500">
-              <span class="px-2 py-0.5 rounded bg-slate-100">FastAPI</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100">Next.js 14</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100">PostgreSQL</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100">Docker</span>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-600">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">FastAPI</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">Next.js 14</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">PostgreSQL</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">Docker</span>
             </div>
           </div>
 
           <!-- Pillar 3: Data Analytics & GIS -->
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all group">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all group" style="transition-delay: 200ms;">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform">
               <i class="fa-solid fa-chart-line"></i>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">Data Analytics & Geo-Spatial</h3>
+            <h3 class="font-heading text-lg font-bold text-slate-900 mb-2.5">Data Analytics & Geo-Spatial</h3>
             <p class="text-slate-600 text-sm leading-relaxed">
-              Extracting actionable intelligence through NumPy, Pandas, Matplotlib, and Tableau; integrating satellite APIs (NASA FIRMS) and elevation topography data (HGT DEM tiles).
+              Extracting actionable intelligence through NumPy, Pandas, Matplotlib, and Tableau; integrating satellite APIs (NASA FIRMS) and elevation topography (HGT DEM tiles).
             </p>
-            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-mono text-slate-500">
-              <span class="px-2 py-0.5 rounded bg-slate-100">Pandas</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100">Tableau</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100">MapLibre GL</span>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-600">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">Pandas</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">Tableau</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100">MapLibre GL</span>
             </div>
           </div>
 
         </div>
 
         <!-- Academic Credentials Bar -->
-        <div class="mt-12 p-6 rounded-2xl bg-white border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+        <div class="reveal mt-10 p-6 rounded-2xl bg-white border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
           <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 font-bold">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">
               <i class="fa-solid fa-graduation-cap"></i>
             </div>
             <div>
-              <div class="text-xs uppercase font-mono text-slate-400 font-semibold">Current Education</div>
-              <div class="font-bold text-slate-900 text-base">MNR University, Hyderabad</div>
-              <div class="text-sm text-slate-600">B.Tech in Computer Science & Engineering (AI & ML) · 2025 – 2029 (Expected)</div>
+              <div class="text-[11px] uppercase font-mono text-slate-400 font-semibold">Current Education</div>
+              <div class="font-heading font-bold text-slate-900 text-base">MNR University, Hyderabad</div>
+              <div class="text-sm text-slate-600">B.Tech in Computer Science & Engineering (AI & ML) · 2025 – 2029</div>
             </div>
           </div>
-          <div class="flex items-center gap-6">
-            <div class="text-right">
-              <div class="text-xs uppercase font-mono text-slate-400 font-semibold">Academic Score</div>
-              <div class="text-xl font-bold text-blue-600 font-mono">CGPA: 8.5 <span class="text-xs text-slate-500 font-sans font-normal">(Year 1)</span></div>
+          <div class="flex flex-wrap items-center gap-6 w-full md:w-auto justify-between md:justify-end">
+            <div class="md:text-right">
+              <div class="text-[11px] uppercase font-mono text-slate-400 font-semibold">Academic Score</div>
+              <div class="text-lg font-bold text-blue-600 font-mono">CGPA: 8.5 <span class="text-xs text-slate-500 font-sans font-normal">(Year 1)</span></div>
             </div>
-            <div class="h-10 w-px bg-slate-200"></div>
-            <div class="text-right">
-              <div class="text-xs uppercase font-mono text-slate-400 font-semibold">Intermediate (MPC)</div>
-              <div class="text-xl font-bold text-indigo-600 font-mono">91.4% <span class="text-xs text-slate-500 font-sans font-normal">(Sri Akshara)</span></div>
+            <div class="hidden sm:block h-10 w-px bg-slate-200"></div>
+            <div class="md:text-right">
+              <div class="text-[11px] uppercase font-mono text-slate-400 font-semibold">Intermediate (MPC)</div>
+              <div class="text-lg font-bold text-indigo-600 font-mono">91.4% <span class="text-xs text-slate-500 font-sans font-normal">(Sri Akshara)</span></div>
             </div>
           </div>
         </div>
@@ -334,69 +358,69 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Section Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
           <div>
-            <div class="inline-block px-3 py-1 rounded-full bg-blue-100/70 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
+            <div class="inline-block px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
               Portfolio Showcase
             </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Featured Engineering Projects
             </h2>
             <p class="text-slate-600 mt-2 text-base">
-              Real-world systems with quantifiable performance metrics, live deployments, and modular architectures.
+              Production-ready systems with quantifiable performance metrics, live deployments, and modular architectures.
             </p>
           </div>
 
           <!-- Project Filter Tabs -->
-          <div class="flex flex-wrap gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200 self-start md:self-auto" id="project-filters">
+          <div class="flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-slate-100 border border-slate-200 self-start md:self-auto" id="project-filters">
             <button class="filter-btn active px-4 py-1.5 rounded-lg text-xs font-semibold transition-all" data-filter="all">All</button>
             <button class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-filter="ai-vision">AI & Vision</button>
-            <button class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-filter="fullstack">Full-Stack & Systems</button>
+            <button class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-filter="fullstack">Full-Stack</button>
             <button class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-filter="gis-space">Geo & Satellite</button>
           </div>
         </div>
 
         <!-- Project Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="projects-grid">
           
           <!-- Project 1: ResuMatch -->
-          <div class="project-card rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-300 transition-all flex flex-col" data-category="ai-vision fullstack">
-            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50 to-white">
+          <div class="project-card spotlight-card reveal rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-300 transition-all flex flex-col" data-category="ai-vision fullstack">
+            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50/80 to-white">
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 font-mono text-xs font-semibold border border-blue-200/60">
                   <i class="fa-solid fa-circle-check text-blue-500 mr-1"></i>Live on Vercel
                 </span>
                 <span class="text-xs text-slate-400 font-mono">Nov 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition-colors">
+              <h3 class="font-heading text-xl font-bold text-slate-900 leading-snug">
                 ResuMatch – AI Resume ATS Simulator
               </h3>
-              <p class="text-xs text-slate-500 font-mono mt-1">Next.js 14 · TypeScript · Tailwind CSS · Vector Math</p>
+              <p class="text-xs text-slate-500 font-mono mt-1.5">Next.js 14 · TypeScript · Tailwind CSS · Vector Math</p>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <p class="text-slate-600 text-sm leading-relaxed">
-                Enterprise-grade ATS simulator that scores uploaded candidate resumes (0–100) across 5 core evaluation dimensions. Matches candidate competencies against a 1,500+ skill taxonomy for 25+ industry job roles using cosine vector similarity.
+                ATS simulator scoring resumes (0–100) across 5 evaluation dimensions and matching skills against a 1,500+ skill taxonomy for 25+ roles via cosine similarity.
               </p>
               <ul class="text-xs text-slate-600 space-y-2">
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Generates automated STAR-format bullet rewrites and gap analyses.</span>
+                  <span>Automated STAR-format bullet rewrites & JD gap analyses.</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Client-side parsing of PDF/DOCX with zero latency server load.</span>
+                  <span>In-browser PDF/DOCX parsing with zero server latency.</span>
                 </li>
               </ul>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div class="flex gap-2">
+                <div class="flex gap-1.5">
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">Next.js 14</span>
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">Cosine Sim</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-500 hover:text-black transition-colors" title="GitHub Code">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline p-2 text-slate-500 hover:text-slate-900 transition-colors" title="GitHub Code">
                     <i class="fa-brands fa-github text-base"></i>
                   </a>
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all text-xs font-semibold flex items-center gap-1">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline px-3 py-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all text-xs font-semibold flex items-center gap-1.5">
                     <span>Live Demo</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                   </a>
@@ -406,43 +430,43 @@
           </div>
 
           <!-- Project 2: Find Your College -->
-          <div class="project-card rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all flex flex-col" data-category="fullstack">
-            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50 to-white">
+          <div class="project-card spotlight-card reveal rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all flex flex-col" data-category="fullstack">
+            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50/80 to-white">
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 font-mono text-xs font-semibold border border-indigo-200/60">
                   <i class="fa-solid fa-database text-indigo-500 mr-1"></i>19-Table Schema
                 </span>
                 <span class="text-xs text-slate-400 font-mono">Nov 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900 leading-snug">
-                Find Your College – Academic Data Engine
+              <h3 class="font-heading text-xl font-bold text-slate-900 leading-snug">
+                Find Your College – Academic Engine
               </h3>
-              <p class="text-xs text-slate-500 font-mono mt-1">Python · FastAPI · PostgreSQL · Docker · Next.js</p>
+              <p class="text-xs text-slate-500 font-mono mt-1.5">Python · FastAPI · PostgreSQL · Docker · Next.js</p>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <p class="text-slate-600 text-sm leading-relaxed">
-                Automated multi-threaded crawler that extracts verified admissions, fee structures, courses, and placement metrics across universities into a normalized 19-table PostgreSQL relational database.
+                Automated web crawler extracting admissions, fees, courses, and placements from university sites and PDFs into a normalized 19-table PostgreSQL database.
               </p>
               <ul class="text-xs text-slate-600 space-y-2">
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>FastAPI backend with rate-limiting, background crawl queues & SSRF defense.</span>
+                  <span>FastAPI backend with background crawl jobs, rate limiting & SSRF defense.</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Every extracted datapoint is cryptographically linked to original source URLs.</span>
+                  <span>Every extracted fact is linked directly to its verified source URL.</span>
                 </li>
               </ul>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div class="flex gap-2">
+                <div class="flex gap-1.5">
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">FastAPI</span>
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">Docker</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-500 hover:text-black transition-colors" title="GitHub Code">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline p-2 text-slate-500 hover:text-slate-900 transition-colors" title="GitHub Code">
                     <i class="fa-brands fa-github text-base"></i>
                   </a>
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all text-xs font-semibold flex items-center gap-1">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all text-xs font-semibold flex items-center gap-1.5">
                     <span>Live App</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                   </a>
@@ -452,43 +476,43 @@
           </div>
 
           <!-- Project 3: FireWatch -->
-          <div class="project-card rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-amber-300 transition-all flex flex-col" data-category="gis-space">
-            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50 to-white">
+          <div class="project-card spotlight-card reveal rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-amber-300 transition-all flex flex-col" data-category="gis-space">
+            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50/80 to-white">
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 font-mono text-xs font-semibold border border-amber-200/60">
                   <i class="fa-solid fa-satellite text-amber-500 mr-1"></i>NASA FIRMS Data
                 </span>
                 <span class="text-xs text-slate-400 font-mono">Oct 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900 leading-snug">
-                FireWatch – Satellite Thermal Anomaly Monitor
+              <h3 class="font-heading text-xl font-bold text-slate-900 leading-snug">
+                FireWatch – Satellite Thermal Monitor
               </h3>
-              <p class="text-xs text-slate-500 font-mono mt-1">NASA VIIRS/MODIS · Python · OpenStreetMap</p>
+              <p class="text-xs text-slate-500 font-mono mt-1.5">NASA VIIRS/MODIS · Python · OpenStreetMap</p>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <p class="text-slate-600 text-sm leading-relaxed">
-                Engineered during Shourya '26 (24-Hour National Hackathon) with Team VyomTech. Provides a real-time live map telemetry dashboard of thermal fire anomalies across India and South Asia.
+                Built at Shourya '26 (24-Hr Hackathon) with Team VyomTech: a live interactive dashboard of satellite-detected thermal anomalies across India and South Asia.
               </p>
               <ul class="text-xs text-slate-600 space-y-2">
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Auto-refreshes telemetry every 5–30 min from VIIRS and MODIS orbital sensors.</span>
+                  <span>Auto-refreshes every 5–30 min from VIIRS and MODIS orbital sensors.</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Dynamic filtering by territorial boundaries and radiative power confidence.</span>
+                  <span>Region filters, 24h–5d windows, and radiative power confidence.</span>
                 </li>
               </ul>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div class="flex gap-2">
+                <div class="flex gap-1.5">
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">GeoJSON</span>
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">NASA API</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-500 hover:text-black transition-colors" title="GitHub Code">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline p-2 text-slate-500 hover:text-slate-900 transition-colors" title="GitHub Code">
                     <i class="fa-brands fa-github text-base"></i>
                   </a>
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white transition-all text-xs font-semibold flex items-center gap-1">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-600 hover:text-white transition-all text-xs font-semibold flex items-center gap-1.5">
                     <span>Live Map</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                   </a>
@@ -498,43 +522,43 @@
           </div>
 
           <!-- Project 4: U-RESCUE -->
-          <div class="project-card rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-sky-300 transition-all flex flex-col" data-category="gis-space ai-vision">
-            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50 to-white">
+          <div class="project-card spotlight-card reveal rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-sky-300 transition-all flex flex-col" data-category="gis-space ai-vision">
+            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50/80 to-white">
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 font-mono text-xs font-semibold border border-sky-200/60">
                   <i class="fa-solid fa-shield-halved text-sky-500 mr-1"></i>Flood Safety Engine
                 </span>
                 <span class="text-xs text-slate-400 font-mono">Jun 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900 leading-snug">
-                U-RESCUE – High-Ground Flood Evacuation
+              <h3 class="font-heading text-xl font-bold text-slate-900 leading-snug">
+                U-RESCUE – High-Ground Routing
               </h3>
-              <p class="text-xs text-slate-500 font-mono mt-1">Python · MapLibre GL JS · Valhalla Engine · HGT DEM</p>
+              <p class="text-xs text-slate-500 font-mono mt-1.5">Python · MapLibre GL JS · Valhalla · HGT DEM</p>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <p class="text-slate-600 text-sm leading-relaxed">
-                Emergency evacuation intelligence system computing elevation and terrain gradient from HGT digital elevation tiles to identify safe high-ground within 1–20 km radius during extreme precipitation.
+                Flood-safety evacuation tool computing elevation and slope from HGT terrain tiles to locate safe high ground within 1–20 km and draw walking routes.
               </p>
               <ul class="text-xs text-slate-600 space-y-2">
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Weighted scoring algorithm: 55% elevation height + 45% inverse slope stability.</span>
+                  <span>Weighted terrain score: 55% elevation + 45% inverse slope stability.</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Calculates optimal pedestrian safety routes in real time via Valhalla engine.</span>
+                  <span>Real-time pedestrian evacuation routing via Valhalla on OpenStreetMap.</span>
                 </li>
               </ul>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div class="flex gap-2">
+                <div class="flex gap-1.5">
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">Valhalla</span>
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">MapLibre</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-500 hover:text-black transition-colors" title="GitHub Code">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline p-2 text-slate-500 hover:text-slate-900 transition-colors" title="GitHub Code">
                     <i class="fa-brands fa-github text-base"></i>
                   </a>
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-sky-50 text-sky-600 hover:bg-sky-600 hover:text-white transition-all text-xs font-semibold flex items-center gap-1">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline px-3 py-1.5 rounded-lg bg-sky-50 text-sky-600 hover:bg-sky-600 hover:text-white transition-all text-xs font-semibold flex items-center gap-1.5">
                     <span>Live Portal</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                   </a>
@@ -544,40 +568,40 @@
           </div>
 
           <!-- Project 5: Oil Palm Stalk Detection -->
-          <div class="project-card rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-300 transition-all flex flex-col" data-category="ai-vision">
-            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50 to-white">
+          <div class="project-card spotlight-card reveal rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-300 transition-all flex flex-col" data-category="ai-vision">
+            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50/80 to-white">
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-mono text-xs font-semibold border border-emerald-200/60">
                   <i class="fa-solid fa-eye text-emerald-500 mr-1"></i>Computer Vision
                 </span>
                 <span class="text-xs text-slate-400 font-mono">Sep 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900 leading-snug">
+              <h3 class="font-heading text-xl font-bold text-slate-900 leading-snug">
                 Oil Palm Stalk Detection & HITL QA
               </h3>
-              <p class="text-xs text-slate-500 font-mono mt-1">Python · YOLOv8 · OpenCV · Human-in-the-Loop</p>
+              <p class="text-xs text-slate-500 font-mono mt-1.5">Python · YOLOv8 · OpenCV · Human-in-the-Loop</p>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <p class="text-slate-600 text-sm leading-relaxed">
-                Deep learning detection model built on YOLOv8 for identifying cut stalks on harvested oil palm fruit bunches across multi-angle field imagery (154 dense manual annotations).
+                Custom YOLOv8 object detector trained to identify cut stalks on harvested oil palm fruit bunches (154 dense annotations across multi-angle test imagery).
               </p>
               <ul class="text-xs text-slate-600 space-y-2">
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Engineered custom human-in-the-loop review tool for rapid bounding-box correction.</span>
+                  <span>Built custom human-in-the-loop review tool for rapid label correction.</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Integrated real-time inference and confidence threshold tuning via OpenCV.</span>
+                  <span>Real-time OpenCV inference pipeline with fine-tuning feedback loop.</span>
                 </li>
               </ul>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div class="flex gap-2">
+                <div class="flex gap-1.5">
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">YOLOv8</span>
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">OpenCV</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5">
                     <i class="fa-brands fa-github text-xs"></i>
                     <span>Repository</span>
                   </a>
@@ -587,40 +611,40 @@
           </div>
 
           <!-- Project 6: Vehicle Counting & Assistive PC Cursor -->
-          <div class="project-card rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-purple-300 transition-all flex flex-col" data-category="ai-vision">
-            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50 to-white">
+          <div class="project-card spotlight-card reveal rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-purple-300 transition-all flex flex-col" data-category="ai-vision">
+            <div class="p-6 border-b border-slate-100 bg-gradient-to-br from-slate-50/80 to-white">
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2.5 py-1 rounded-md bg-purple-50 text-purple-700 font-mono text-xs font-semibold border border-purple-200/60">
                   <i class="fa-solid fa-camera text-purple-500 mr-1"></i>Real-Time Video
                 </span>
                 <span class="text-xs text-slate-400 font-mono">Early 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900 leading-snug">
+              <h3 class="font-heading text-xl font-bold text-slate-900 leading-snug">
                 Smart Traffic & Assistive Gesture HCI
               </h3>
-              <p class="text-xs text-slate-500 font-mono mt-1">Python · OpenCV · MediaPipe · YOLO</p>
+              <p class="text-xs text-slate-500 font-mono mt-1.5">Python · OpenCV · MediaPipe · YOLO</p>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <p class="text-slate-600 text-sm leading-relaxed">
-                Two dual-vision systems: a high-precision multi-lane CCTV vehicle counter for urban traffic intelligence, and an accessibility-focused gesture cursor controlling mouse actions via hand landmark detection.
+                Real-time CCTV multi-lane vehicle counter using YOLO & OpenCV alongside a touchless gesture-based cursor control system powered by MediaPipe hand tracking.
               </p>
               <ul class="text-xs text-slate-600 space-y-2">
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Zero-latency hand landmark tracking with finger-pinch click action triggers.</span>
+                  <span>Low-latency hand landmark tracking with finger-pinch click triggers.</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
-                  <span>Line-crossing detection and directional traffic flow statistical accumulation.</span>
+                  <span>Automated directional traffic flow counting on live CCTV streams.</span>
                 </li>
               </ul>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div class="flex gap-2">
+                <div class="flex gap-1.5">
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">MediaPipe</span>
                   <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 font-mono text-slate-600">HCI</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5">
+                  <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5">
                     <i class="fa-brands fa-github text-xs"></i>
                     <span>Repository</span>
                   </a>
@@ -635,25 +659,25 @@
     </section>
 
     <!-- PROFESSIONAL EXPERIENCE & LEADERSHIP -->
-    <section id="experience" class="py-24 bg-slate-50/70 border-y border-slate-200/70">
+    <section id="experience" class="py-24 bg-slate-50/80 border-y border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <div class="inline-block px-3 py-1 rounded-full bg-blue-100/70 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <div class="inline-block px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
             Career Milestones
           </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Internships & Institutional Leadership
           </h2>
           <p class="text-slate-600 mt-3 text-base">
-            Demonstrating professional dependability in industry internships and national collegiate leadership roles.
+            Industry internship experience paired with national collegiate leadership roles.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
           
           <!-- Experience Card 1: NoviTech -->
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold font-mono border border-emerald-200/70">
@@ -661,25 +685,25 @@
                 </span>
                 <span class="text-xs text-slate-500 font-mono">Feb 2026 – Apr 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Data Analytics Intern</h3>
+              <h3 class="font-heading text-xl font-bold text-slate-900">Data Analytics Intern</h3>
               <div class="text-sm font-semibold text-blue-600 mt-1">NoviTech R&D Pvt. Ltd. (Online)</div>
-              <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-                Completed an intensive 30-day analytics masterclass covering exploratory data analysis (EDA), anomaly cleansing, statistical visualization, and executive dashboard development.
+              <p class="text-slate-600 text-sm mt-3.5 leading-relaxed">
+                Completed a 30-day data analytics masterclass covering exploratory data analysis (EDA), data cleaning, statistical visualization, and dashboard engineering.
               </p>
               <ul class="mt-4 space-y-2 text-xs text-slate-600">
                 <li class="flex items-center gap-2">
                   <i class="fa-solid fa-angle-right text-blue-600 font-bold"></i>
-                  <span>Engineered automated data preparation pipelines using NumPy and Pandas.</span>
+                  <span>Built automated data preparation workflows using NumPy and Pandas.</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i class="fa-solid fa-angle-right text-blue-600 font-bold"></i>
-                  <span>Designed interactive analytical reports and visual dashboards in Tableau.</span>
+                  <span>Created interactive analytical visual dashboards in Matplotlib and Tableau.</span>
                 </li>
               </ul>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
               <span class="text-xs font-mono text-slate-400">NumPy · Pandas · Tableau</span>
-              <button onclick="openCertModal('Data Analytics Masterclass - NoviTech R&D', 'assets/certs_showcase/data_analytic_certificate.pdf', 'pdf')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+              <button onclick="openCertModal('Data Analytics Masterclass - NoviTech R&D', 'assets/certs_showcase/data_analytic_certificate.pdf', 'pdf')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
                 <span>View Certificate</span>
                 <i class="fa-solid fa-chevron-right text-[10px]"></i>
               </button>
@@ -687,7 +711,7 @@
           </div>
 
           <!-- Experience Card 2: Pantech Solutions -->
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold font-mono border border-blue-200/70">
@@ -695,25 +719,25 @@
                 </span>
                 <span class="text-xs text-slate-500 font-mono">Feb 2026 – Apr 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Python Engineering Intern</h3>
-              <div class="text-sm font-semibold text-blue-600 mt-1">Pantech Prolabs India Pvt. Ltd.</div>
-              <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-                Completed an end-to-end Python Bootcamp internship focusing on object-oriented programming, data structures, stateful logic, and event loops.
+              <h3 class="font-heading text-xl font-bold text-slate-900">Python Intern</h3>
+              <div class="text-sm font-semibold text-blue-600 mt-1">Pantech Solutions (Pantech Prolabs India Pvt. Ltd.)</div>
+              <p class="text-slate-600 text-sm mt-3.5 leading-relaxed">
+                Completed the Python Bootcamp internship focusing on object-oriented programming, data structures, stateful game logic, and clean modular architecture.
               </p>
               <ul class="mt-4 space-y-2 text-xs text-slate-600">
                 <li class="flex items-center gap-2">
                   <i class="fa-solid fa-angle-right text-blue-600 font-bold"></i>
-                  <span>Engineered complete modular Snake Game architecture with event-driven collision physics.</span>
+                  <span>Built a complete Snake Game in Python as the final capstone deliverable.</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i class="fa-solid fa-angle-right text-blue-600 font-bold"></i>
-                  <span>Applied modern software testing, exception handling, and clean code principles.</span>
+                  <span>Applied software testing, exception handling, and event-driven loops.</span>
                 </li>
               </ul>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
               <span class="text-xs font-mono text-slate-400">Python 3 · OOP · Event Loops</span>
-              <button onclick="openCertModal('Python Bootcamp Internship - Pantech', 'assets/certs_showcase/pantech_python.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+              <button onclick="openCertModal('Python Bootcamp Internship - Pantech', 'assets/certs_showcase/pantech_python.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
                 <span>View Certificate</span>
                 <i class="fa-solid fa-chevron-right text-[10px]"></i>
               </button>
@@ -721,7 +745,7 @@
           </div>
 
           <!-- Leadership Card 1: E-Cell IIT Bombay -->
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold font-mono border border-amber-200/70">
@@ -729,33 +753,33 @@
                 </span>
                 <span class="text-xs text-slate-500 font-mono">July 2026 – Present</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Student Ambassador</h3>
+              <h3 class="font-heading text-xl font-bold text-slate-900">Student Ambassador</h3>
               <div class="text-sm font-semibold text-blue-600 mt-1">The Entrepreneurship Cell (E-Cell), IIT Bombay</div>
-              <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-                Appointed as the official college ambassador for Asia's largest student-run entrepreneurship promotion organization, spearheading technical hackathons and startup incubation outreach.
+              <p class="text-slate-600 text-sm mt-3.5 leading-relaxed">
+                Official college ambassador for E-Cell IIT Bombay, driving campus participation in national AI hackathons, startup challenges, and innovation outreach.
               </p>
               <ul class="mt-4 space-y-2 text-xs text-slate-600">
                 <li class="flex items-center gap-2">
                   <i class="fa-solid fa-angle-right text-blue-600 font-bold"></i>
-                  <span>Organizing campus participation in national AI pitch challenges and startup competitions.</span>
+                  <span>Promoting national entrepreneurship and technical competitions on campus.</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i class="fa-solid fa-angle-right text-blue-600 font-bold"></i>
-                  <span>Bridging premier IIT Bombay venture founders with regional university innovators.</span>
+                  <span>Connecting student builders with IIT Bombay startup mentorship networks.</span>
                 </li>
               </ul>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
               <span class="text-xs font-mono text-slate-400">Leadership · Ecosystem Building</span>
-              <button onclick="openCertModal('Student Ambassador Appointment - E-Cell IIT Bombay', 'assets/certs_showcase/jitendra_durga_prasad_offer_letter_ecell-iitbombay.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
-                <span>View Appointment Letter</span>
+              <button onclick="openCertModal('Student Ambassador Appointment - E-Cell IIT Bombay', 'assets/certs_showcase/jitendra_durga_prasad_offer_letter_ecell-iitbombay.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
+                <span>View Offer Letter</span>
                 <i class="fa-solid fa-chevron-right text-[10px]"></i>
               </button>
             </div>
           </div>
 
           <!-- Leadership Card 2: IIC MNR University -->
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-semibold font-mono border border-purple-200/70">
@@ -763,19 +787,19 @@
                 </span>
                 <span class="text-xs text-slate-500 font-mono">2025 – Present</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Student Coordinator</h3>
+              <h3 class="font-heading text-xl font-bold text-slate-900">Student Coordinator</h3>
               <div class="text-sm font-semibold text-blue-600 mt-1">Institution's Innovation Council (IIC)</div>
-              <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-                Leading student innovation activities sanctioned by the Ministry of Education's Innovation Cell. Coordinating research paper presentations, industry delegations, and hackathons.
+              <p class="text-slate-600 text-sm mt-3.5 leading-relaxed">
+                Coordinating student innovation initiatives, research showcases, and technical hackathons under the Ministry of Education's Innovation Cell framework.
               </p>
               <ul class="mt-4 space-y-2 text-xs text-slate-600">
                 <li class="flex items-center gap-2">
                   <i class="fa-solid fa-angle-right text-blue-600 font-bold"></i>
-                  <span>Represented university delegations at IIIT Hyderabad & IIT Hyderabad Project Showcases.</span>
+                  <span>Participated in academic delegations to IIIT Hyderabad & IIT Hyderabad.</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <i class="fa-solid fa-angle-right text-blue-600 font-bold"></i>
-                  <span>Facilitating internal peer coding jams and competitive programming workshops.</span>
+                  <span>Facilitating internal coding sprints and peer technical workshops.</span>
                 </li>
               </ul>
             </div>
@@ -794,21 +818,21 @@
     <section id="certifications" class="py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
           <div>
-            <div class="inline-block px-3 py-1 rounded-full bg-blue-100/70 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
+            <div class="inline-block px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
               Verified Credentials
             </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Curated & Verified Certifications
             </h2>
             <p class="text-slate-600 mt-2 text-base">
-              Only authentic, industry-standard credentials from world-renowned technology leaders and universities.
+              Authentic, industry-recognized credentials from Google, Microsoft, IBM, and Infosys Springboard.
             </p>
           </div>
 
           <!-- Cert Filter Tabs -->
-          <div class="flex flex-wrap gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200 self-start md:self-auto" id="cert-filters">
+          <div class="flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-slate-100 border border-slate-200 self-start md:self-auto" id="cert-filters">
             <button class="cert-filter-btn active px-4 py-1.5 rounded-lg text-xs font-semibold transition-all" data-cert="all">All</button>
             <button class="cert-filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-cert="ai-ml">Google & IBM AI</button>
             <button class="cert-filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-cert="microsoft">Microsoft Learn</button>
@@ -820,18 +844,18 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="certs-grid">
           
           <!-- Cert 1: Google ML Linear Regression -->
-          <div class="cert-card p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="ai-ml">
+          <div class="cert-card spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="ai-ml">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl mb-4 font-bold">
+              <div class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-lg mb-4">
                 <i class="fa-brands fa-google"></i>
               </div>
               <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">Google</div>
-              <h4 class="text-base font-bold text-slate-900 mt-1 leading-snug">Machine Learning: Linear Regression</h4>
-              <p class="text-xs text-slate-500 mt-2">Gradient descent convergence, cost function optimization, and model evaluation metrics.</p>
+              <h4 class="font-heading text-base font-bold text-slate-900 mt-1 leading-snug">Machine Learning: Linear Regression</h4>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">Gradient descent convergence, cost function optimization, and model evaluation.</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] font-mono text-slate-500 font-semibold">May 2026</span>
-              <button onclick="openCertModal('Google - Linear Regression', 'assets/certs_showcase/linear_regression_from_googlemay.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+              <button onclick="openCertModal('Google - Linear Regression', 'assets/certs_showcase/linear_regression_from_googlemay.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
                 <span>View</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </button>
@@ -839,18 +863,18 @@
           </div>
 
           <!-- Cert 2: Google ML Logistic Regression -->
-          <div class="cert-card p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="ai-ml">
+          <div class="cert-card spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="ai-ml">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4 font-bold">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-4">
                 <i class="fa-brands fa-google"></i>
               </div>
               <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">Google</div>
-              <h4 class="text-base font-bold text-slate-900 mt-1 leading-snug">Machine Learning: Logistic Regression</h4>
-              <p class="text-xs text-slate-500 mt-2">Sigmoid probability mapping, cross-entropy loss, and decision boundary computation.</p>
+              <h4 class="font-heading text-base font-bold text-slate-900 mt-1 leading-snug">Machine Learning: Logistic Regression</h4>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">Sigmoid probability mapping, log-loss minimization, and decision boundaries.</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] font-mono text-slate-500 font-semibold">May 2026</span>
-              <button onclick="openCertModal('Google - Logistic Regression', 'assets/certs_showcase/logistic_regresrion_from_google_may.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+              <button onclick="openCertModal('Google - Logistic Regression', 'assets/certs_showcase/logistic_regresrion_from_google_may.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
                 <span>View</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </button>
@@ -858,18 +882,18 @@
           </div>
 
           <!-- Cert 3: Google ML Classification -->
-          <div class="cert-card p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="ai-ml">
+          <div class="cert-card spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="ai-ml">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4 font-bold">
+              <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg mb-4">
                 <i class="fa-brands fa-google"></i>
               </div>
               <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">Google</div>
-              <h4 class="text-base font-bold text-slate-900 mt-1 leading-snug">Machine Learning: Classification Models</h4>
-              <p class="text-xs text-slate-500 mt-2">Multi-class classification, precision-recall tradeoffs, ROC-AUC curve analysis.</p>
+              <h4 class="font-heading text-base font-bold text-slate-900 mt-1 leading-snug">Machine Learning: Classification</h4>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">Multi-class classification, precision-recall tradeoffs, and ROC-AUC analysis.</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] font-mono text-slate-500 font-semibold">May 2026</span>
-              <button onclick="openCertModal('Google - Classification', 'assets/certs_showcase/classification_from_googlemay.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+              <button onclick="openCertModal('Google - Classification', 'assets/certs_showcase/classification_from_googlemay.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
                 <span>View</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </button>
@@ -877,18 +901,18 @@
           </div>
 
           <!-- Cert 4: Microsoft Learn Agentic AI Series -->
-          <div class="cert-card p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all flex flex-col justify-between" data-category="microsoft">
+          <div class="cert-card spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all flex flex-col justify-between" data-category="microsoft">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-4 font-bold">
+              <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg mb-4">
                 <i class="fa-brands fa-microsoft"></i>
               </div>
               <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">Microsoft Learn</div>
-              <h4 class="text-base font-bold text-slate-900 mt-1 leading-snug">AI-Powered Business Solutions & Agentic AI</h4>
-              <p class="text-xs text-slate-500 mt-2">Comprehensive 10-module official curriculum on AI Agents, ALM, and orchestration.</p>
+              <h4 class="font-heading text-base font-bold text-slate-900 mt-1 leading-snug">AI-Powered Business & Agentic AI</h4>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">10-module official series on designing AI Agents, ALM, and orchestration.</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] font-mono text-slate-500 font-semibold">Jul 2026</span>
-              <button onclick="openCertModal('Microsoft Learn - AI Solutions Transcript', 'assets/certs_showcase/achievements_-_jitendradurgaprasadmedisetti-9082___microsoft_learn.pdf', 'pdf')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+              <button onclick="openCertModal('Microsoft Learn - AI Solutions Transcript', 'assets/certs_showcase/achievements_-_jitendradurgaprasadmedisetti-9082___microsoft_learn.pdf', 'pdf')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 cursor-pointer">
                 <span>Transcript</span>
                 <i class="fa-solid fa-file-pdf text-[10px]"></i>
               </button>
@@ -896,34 +920,34 @@
           </div>
 
           <!-- Cert 5: IBM Machine Learning with Python -->
-          <div class="cert-card p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="ai-ml">
+          <div class="cert-card spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="ai-ml">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center text-xl mb-4 font-bold font-mono">
+              <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center text-sm mb-4 font-bold font-mono">
                 IBM
               </div>
-              <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">IBM / Cognitive Class</div>
-              <h4 class="text-base font-bold text-slate-900 mt-1 leading-snug">Machine Learning with Python</h4>
-              <p class="text-xs text-slate-500 mt-2">Supervised and unsupervised learning, regression algorithms, and clustering pipelines.</p>
+              <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">IBM Cognitive Class</div>
+              <h4 class="font-heading text-base font-bold text-slate-900 mt-1 leading-snug">Machine Learning with Python</h4>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">Supervised/unsupervised learning, regression models, and clustering pipelines.</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] font-mono text-slate-500 font-semibold">Oct 2026</span>
-              <span class="text-xs font-semibold text-slate-600">Cognitive Class</span>
+              <span class="text-xs font-semibold text-emerald-600 flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i>Verified</span>
             </div>
           </div>
 
           <!-- Cert 6: Infosys LangChain -->
-          <div class="cert-card p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all flex flex-col justify-between" data-category="software">
+          <div class="cert-card spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all flex flex-col justify-between" data-category="software">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4 font-bold">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-4">
                 <i class="fa-solid fa-link"></i>
               </div>
               <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">Infosys Springboard</div>
-              <h4 class="text-base font-bold text-slate-900 mt-1 leading-snug">LangChain & LLM Architecture</h4>
-              <p class="text-xs text-slate-500 mt-2">Building autonomous agents, prompt pipelines, output parsers, and retrieval chains.</p>
+              <h4 class="font-heading text-base font-bold text-slate-900 mt-1 leading-snug">LangChain & LLM Architecture</h4>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">Building autonomous agents, prompt pipelines, and retrieval chains.</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] font-mono text-slate-500 font-semibold">May 2026</span>
-              <button onclick="openCertModal('Infosys Springboard - LangChain', 'assets/certs_showcase/infosys_springboard_langchainmay.png', 'image')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1">
+              <button onclick="openCertModal('Infosys Springboard - LangChain', 'assets/certs_showcase/infosys_springboard_langchainmay.png', 'image')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1 cursor-pointer">
                 <span>View</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </button>
@@ -931,18 +955,18 @@
           </div>
 
           <!-- Cert 7: Infosys Software Engineering & ALM -->
-          <div class="cert-card p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="software">
+          <div class="cert-card spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="software">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl mb-4 font-bold">
+              <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg mb-4">
                 <i class="fa-solid fa-code-branch"></i>
               </div>
               <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">Infosys Springboard</div>
-              <h4 class="text-base font-bold text-slate-900 mt-1 leading-snug">Software Engineering & Agile ALM</h4>
-              <p class="text-xs text-slate-500 mt-2">Application lifecycle management, continuous integration workflows, and SDLC.</p>
+              <h4 class="font-heading text-base font-bold text-slate-900 mt-1 leading-snug">Software Engineering & Agile ALM</h4>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">Application lifecycle management, CI workflows, and SDLC rigor.</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] font-mono text-slate-500 font-semibold">May 2026</span>
-              <button onclick="openCertModal('Infosys - Software Engineering & ALM', 'assets/certs_showcase/software_engineering_and_aml_infosys_may.pdf', 'pdf')" class="text-xs font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+              <button onclick="openCertModal('Infosys - Software Engineering & ALM', 'assets/certs_showcase/software_engineering_and_aml_infosys_may.pdf', 'pdf')" class="text-xs font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1 cursor-pointer">
                 <span>View PDF</span>
                 <i class="fa-solid fa-file-pdf text-[10px]"></i>
               </button>
@@ -950,18 +974,18 @@
           </div>
 
           <!-- Cert 8: Infosys Python Foundations -->
-          <div class="cert-card p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="software">
+          <div class="cert-card spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between" data-category="software">
             <div>
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4 font-bold">
+              <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg mb-4">
                 <i class="fa-brands fa-python"></i>
               </div>
               <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">Infosys Springboard</div>
-              <h4 class="text-base font-bold text-slate-900 mt-1 leading-snug">Python Foundations & Programming</h4>
-              <p class="text-xs text-slate-500 mt-2">Data structures, functions, procedural logic, and algorithmic modularity in Python.</p>
+              <h4 class="font-heading text-base font-bold text-slate-900 mt-1 leading-snug">Python Foundations & Programming</h4>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">Data structures, functions, procedural logic, and modular Python design.</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] font-mono text-slate-500 font-semibold">Early 2026</span>
-              <button onclick="openCertModal('Infosys - Basics of Python', 'assets/certs_showcase/basics_of_python_infosys.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+              <button onclick="openCertModal('Infosys - Basics of Python', 'assets/certs_showcase/basics_of_python_infosys.png', 'image')" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer">
                 <span>View</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </button>
@@ -974,30 +998,30 @@
     </section>
 
     <!-- TECHNICAL SKILLS -->
-    <section id="skills" class="py-24 bg-slate-50/70 border-y border-slate-200/70">
+    <section id="skills" class="py-24 bg-slate-50/80 border-y border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <div class="inline-block px-3 py-1 rounded-full bg-blue-100/70 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <div class="inline-block px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
             Core Competencies
           </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Technical Arsenal & Tooling
           </h2>
           <p class="text-slate-600 mt-3 text-base">
-            Engineered across real production environments, university courses, and competitive coding platforms.
+            Engineered across production deployments, university labs, and competitive coding platforms.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
           <!-- Category 1 -->
-          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all">
             <div class="flex items-center gap-3 mb-4">
               <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-code"></i>
               </div>
-              <h3 class="text-base font-bold text-slate-900">Languages</h3>
+              <h3 class="font-heading text-base font-bold text-slate-900">Languages</h3>
             </div>
             <div class="flex flex-wrap gap-2">
               <span class="skill-pill">Python</span>
@@ -1010,12 +1034,12 @@
           </div>
 
           <!-- Category 2 -->
-          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all">
             <div class="flex items-center gap-3 mb-4">
               <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-network-wired"></i>
               </div>
-              <h3 class="text-base font-bold text-slate-900">Machine Learning & CV</h3>
+              <h3 class="font-heading text-base font-bold text-slate-900">Machine Learning & CV</h3>
             </div>
             <div class="flex flex-wrap gap-2">
               <span class="skill-pill">YOLOv8</span>
@@ -1023,18 +1047,18 @@
               <span class="skill-pill">Scikit-learn</span>
               <span class="skill-pill">MediaPipe</span>
               <span class="skill-pill">LangChain</span>
-              <span class="skill-pill">Classification</span>
-              <span class="skill-pill">Model Evaluation</span>
+              <span class="skill-pill">Random Forest</span>
+              <span class="skill-pill">Model Eval</span>
             </div>
           </div>
 
           <!-- Category 3 -->
-          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all">
             <div class="flex items-center gap-3 mb-4">
               <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-chart-pie"></i>
               </div>
-              <h3 class="text-base font-bold text-slate-900">Data & Analytics</h3>
+              <h3 class="font-heading text-base font-bold text-slate-900">Data & Analytics</h3>
             </div>
             <div class="flex flex-wrap gap-2">
               <span class="skill-pill">Pandas</span>
@@ -1043,17 +1067,17 @@
               <span class="skill-pill">Power BI</span>
               <span class="skill-pill">Matplotlib</span>
               <span class="skill-pill">EDA</span>
-              <span class="skill-pill">Data Cleaning</span>
+              <span class="skill-pill">Excel</span>
             </div>
           </div>
 
           <!-- Category 4 -->
-          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="spotlight-card reveal p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all">
             <div class="flex items-center gap-3 mb-4">
               <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-layer-group"></i>
               </div>
-              <h3 class="text-base font-bold text-slate-900">Backend & DevOps</h3>
+              <h3 class="font-heading text-base font-bold text-slate-900">Backend & DevOps</h3>
             </div>
             <div class="flex flex-wrap gap-2">
               <span class="skill-pill">FastAPI</span>
@@ -1075,23 +1099,23 @@
     <section id="hackathons" class="py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <div class="inline-block px-3 py-1 rounded-full bg-blue-100/70 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <div class="inline-block px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3">
             Competitive Recognition
           </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Hackathons & Coding Milestones
           </h2>
           <p class="text-slate-600 mt-3 text-base">
-            Proven ability to build functional prototypes and deliver winning pitches in high-pressure hackathon sprints.
+            Building functional prototypes and delivering winning pitches in high-pressure hackathon sprints.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
           
           <!-- Winner Card -->
-          <div class="p-8 rounded-2xl bg-gradient-to-br from-amber-50/70 via-white to-white border-2 border-amber-300 shadow-md relative overflow-hidden flex flex-col justify-between">
-            <div class="absolute -right-4 -top-4 w-24 h-24 bg-amber-400/10 rounded-full blur-xl pointer-events-none"></div>
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-gradient-to-br from-amber-50/80 via-white to-white border-2 border-amber-300 shadow-md relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-amber-400/15 rounded-full blur-xl pointer-events-none"></div>
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold font-mono">
@@ -1099,10 +1123,10 @@
                 </span>
                 <span class="text-xs font-mono text-slate-400">Oct 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Codexa Hackathon</h3>
-              <div class="text-sm font-semibold text-amber-700 mt-1">College Team Lead · Won ₹5,000 Cash Prize</div>
-              <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-                Secured 2nd place overall in a highly competitive inter-college hackathon, developing an end-to-end full-stack software prototype under strict evaluation criteria.
+              <h3 class="font-heading text-xl font-bold text-slate-900">Codexa Hackathon</h3>
+              <div class="text-sm font-semibold text-amber-700 mt-1">College Team · Won ₹5,000 Cash Prize</div>
+              <p class="text-slate-600 text-sm mt-3.5 leading-relaxed">
+                Secured 2nd place overall in an inter-college hackathon, shipping a complete full-stack software prototype under strict judging criteria.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-amber-100 flex items-center justify-between">
@@ -1112,28 +1136,28 @@
           </div>
 
           <!-- Shourya '26 VYOM -->
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold font-mono">
-                  24-Hour Finalist
+                  24-Hour Sprint
                 </span>
                 <span class="text-xs font-mono text-slate-400">Oct 2026</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">Shourya '26 VYOM (MVSR)</h3>
+              <h3 class="font-heading text-xl font-bold text-slate-900">Shourya '26 VYOM (MVSR)</h3>
               <div class="text-sm font-semibold text-blue-600 mt-1">Team VyomTech · NASA Satellite Pipeline</div>
-              <p class="text-slate-600 text-sm mt-4 leading-relaxed">
-                Built FireWatch in 24 hours non-stop: ingesting NASA FIRMS satellite data to visualize real-time wildfire hotspots with auto-refreshing map tiles.
+              <p class="text-slate-600 text-sm mt-3.5 leading-relaxed">
+                Built FireWatch in 24 hours: ingesting live NASA FIRMS satellite data to visualize real-time thermal anomalies with auto-refreshing map tiles.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
               <span class="text-xs font-mono text-slate-400">NASA FIRMS API</span>
-              <span class="text-xs text-blue-600 font-semibold">National Finalist</span>
+              <span class="text-xs text-blue-600 font-semibold">24-Hr Hackathon</span>
             </div>
           </div>
 
           <!-- LeetCode & Competitive Coding -->
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="spotlight-card reveal p-7 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold font-mono">
@@ -1141,15 +1165,15 @@
                 </span>
                 <span class="text-xs font-mono text-slate-400">Active</span>
               </div>
-              <h3 class="text-xl font-bold text-slate-900">LeetCode Problem Solving</h3>
+              <h3 class="font-heading text-xl font-bold text-slate-900">LeetCode Problem Solving</h3>
               <div class="text-sm font-semibold text-emerald-600 mt-1">50+ Challenges Solved</div>
-              <p class="text-slate-600 text-sm mt-4 leading-relaxed">
+              <p class="text-slate-600 text-sm mt-3.5 leading-relaxed">
                 Consistent problem solver focusing on Arrays, Hashing, Dynamic Programming, Two Pointers, and Binary Search algorithms.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
               <span class="text-xs font-mono text-slate-400">Data Structures & Algo</span>
-              <a href="https://leetcode.com/u/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1">
+              <a href="https://leetcode.com/u/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline text-xs font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1">
                 <span>View Profile</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
@@ -1159,18 +1183,18 @@
         </div>
 
         <!-- Additional Hackathons Strip -->
-        <div class="mt-10 p-6 rounded-2xl bg-slate-50 border border-slate-200">
+        <div class="reveal mt-10 p-6 rounded-2xl bg-slate-50 border border-slate-200">
           <div class="text-xs font-mono text-slate-500 uppercase font-bold tracking-wider mb-3">
-            National Hackathon Participations & Delegations:
+            Additional Hackathons & National Delegations:
           </div>
           <div class="flex flex-wrap gap-2.5">
-            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Elite Hack 1.0 (900+ Teams)</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">CBIT Hacktoberfest 2025</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">HackWithHyderabad (Microsoft Office)</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">St. Peter's Hack-A-Thon 1.0</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">VisionNova Hackathon</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Elan & nVision Code Clash (IIT Hyderabad)</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Government of India Datathon</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-xs">Elite Hack 1.0 (900+ Teams)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-xs">CBIT Hacktoberfest 2025</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-xs">HackWithHyderabad (Microsoft Office)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-xs">St. Peter's Hack-A-Thon 1.0</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-xs">VisionNova Hackathon</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-xs">Elan & nVision Code Clash (IIT Hyderabad)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-xs">Datathon (Government of India)</span>
           </div>
         </div>
 
@@ -1178,45 +1202,45 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="py-24 bg-slate-50/70 border-t border-slate-200/70">
+    <section id="contact" class="py-24 bg-slate-50/80 border-t border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Contact Info (5 Cols) -->
-          <div class="lg:col-span-5 space-y-6">
-            <div class="inline-block px-3 py-1 rounded-full bg-blue-100/70 text-blue-700 text-xs font-semibold uppercase tracking-wider">
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div class="inline-block px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-700 text-xs font-semibold uppercase tracking-wider">
               Get In Touch
             </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Let's Build Something Exceptional Together
             </h2>
             <p class="text-slate-600 text-base leading-relaxed">
-              I am actively seeking AI/ML engineering internships, research collaborations, and full-stack software development roles. Have a project, question, or opportunity? Let's connect.
+              Actively seeking AI/ML engineering internships, research collaborations, and full-stack software development roles.
             </p>
 
-            <div class="space-y-4 pt-2">
+            <div class="space-y-3.5 pt-2">
               
               <!-- Email Card -->
-              <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center justify-between group shadow-xs">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+              <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center justify-between group shadow-xs hover:border-blue-300 transition-colors">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-base shrink-0">
                     <i class="fa-solid fa-envelope"></i>
                   </div>
-                  <div>
+                  <div class="min-w-0">
                     <div class="text-[11px] font-mono text-slate-400 uppercase font-semibold">Email Address</div>
-                    <div class="text-sm font-semibold text-slate-800 break-all">medisettijitendradurgaprasad@gmail.com</div>
+                    <div class="text-sm font-semibold text-slate-800 truncate">medisettijitendradurgaprasad@gmail.com</div>
                   </div>
                 </div>
-                <button onclick="copyToClipboard('medisettijitendradurgaprasad@gmail.com', 'Email copied to clipboard!')" class="p-2 text-slate-400 hover:text-blue-600 transition-colors" title="Copy Email">
+                <button onclick="copyToClipboard('medisettijitendradurgaprasad@gmail.com', 'Email copied to clipboard!')" class="p-2 text-slate-400 hover:text-blue-600 transition-colors shrink-0 cursor-pointer" title="Copy Email">
                   <i class="fa-regular fa-copy"></i>
                 </button>
               </div>
 
               <!-- Phone Card -->
-              <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center justify-between group shadow-xs">
+              <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center justify-between group shadow-xs hover:border-emerald-300 transition-colors">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-base shrink-0">
                     <i class="fa-solid fa-phone"></i>
                   </div>
                   <div>
@@ -1224,14 +1248,14 @@
                     <div class="text-sm font-semibold text-slate-800">+91 9705447958</div>
                   </div>
                 </div>
-                <button onclick="copyToClipboard('+919705447958', 'Phone number copied!')" class="p-2 text-slate-400 hover:text-emerald-600 transition-colors" title="Copy Phone">
+                <button onclick="copyToClipboard('+919705447958', 'Phone number copied!')" class="p-2 text-slate-400 hover:text-emerald-600 transition-colors shrink-0 cursor-pointer" title="Copy Phone">
                   <i class="fa-regular fa-copy"></i>
                 </button>
               </div>
 
               <!-- Location Card -->
               <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center gap-3.5 shadow-xs">
-                <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-lg">
+                <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-base shrink-0">
                   <i class="fa-solid fa-location-dot"></i>
                 </div>
                 <div>
@@ -1243,16 +1267,16 @@
             </div>
 
             <!-- Social Links Strip -->
-            <div class="flex items-center gap-3 pt-2">
-              <a href="https://www.linkedin.com/in/medisetti-jitendra-durga-prasad-759a441b8" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 text-xs font-semibold flex items-center gap-2 shadow-xs transition-all">
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="https://www.linkedin.com/in/medisetti-jitendra-durga-prasad-759a441b8" target="_blank" rel="noopener noreferrer" class="no-underline px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 text-xs font-semibold flex items-center gap-2 shadow-xs transition-all">
                 <i class="fa-brands fa-linkedin-in text-blue-600"></i>
                 <span>LinkedIn</span>
               </a>
-              <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-black hover:border-slate-400 text-xs font-semibold flex items-center gap-2 shadow-xs transition-all">
+              <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-400 text-xs font-semibold flex items-center gap-2 shadow-xs transition-all">
                 <i class="fa-brands fa-github text-slate-900"></i>
                 <span>GitHub</span>
               </a>
-              <a href="https://leetcode.com/u/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-amber-600 hover:border-amber-300 text-xs font-semibold flex items-center gap-2 shadow-xs transition-all">
+              <a href="https://leetcode.com/u/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-amber-600 hover:border-amber-300 text-xs font-semibold flex items-center gap-2 shadow-xs transition-all">
                 <i class="fa-solid fa-code text-amber-500"></i>
                 <span>LeetCode</span>
               </a>
@@ -1261,10 +1285,10 @@
           </div>
 
           <!-- Quick Message Form (7 Cols) -->
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-7 reveal">
             <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl shadow-slate-200/50">
-              <h3 class="text-2xl font-bold text-slate-900 mb-2">Send a Direct Message</h3>
-              <p class="text-slate-500 text-sm mb-6">Drop a note and it will automatically launch your mail client with everything populated.</p>
+              <h3 class="font-heading text-2xl font-bold text-slate-900 mb-2">Send a Direct Message</h3>
+              <p class="text-slate-500 text-sm mb-6">Drop a note and it will launch your email client with everything pre-filled.</p>
 
               <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1288,7 +1312,7 @@
                   <textarea id="sender-message" rows="4" required placeholder="Hi Jitendra, I came across your portfolio and would like to discuss..." class="form-input"></textarea>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-500/20 transition-all hover:shadow-lg hover:shadow-blue-500/30 flex items-center justify-center gap-2">
+                <button type="submit" class="btn-shine w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-500/20 transition-all hover:shadow-lg hover:shadow-blue-500/30 flex items-center justify-center gap-2 cursor-pointer">
                   <i class="fa-solid fa-paper-plane text-xs"></i>
                   <span>Send Message Directly</span>
                 </button>
@@ -1304,19 +1328,19 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="py-8 bg-white border-t border-slate-200 text-center text-xs text-slate-500">
+  <footer class="py-8 bg-white border-t border-slate-200 text-center text-xs text-slate-500 relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        © 2026 <span class="font-bold text-slate-800">Medisetti Jitendra Durga Prasad</span>. Built with modern web standards.
+        © 2026 <span class="font-bold text-slate-800">Medisetti Jitendra Durga Prasad</span>. All rights reserved.
       </div>
       <div class="flex items-center gap-4 text-slate-600">
-        <a href="#hero" class="hover:text-blue-600 transition-colors">Back to top</a>
+        <a href="#hero" class="no-underline hover:text-blue-600 transition-colors">Back to top</a>
         <span>·</span>
-        <a href="assets/Medisetti_Jitendra_Durga_Prasad_Resume.pdf" download class="hover:text-blue-600 transition-colors">Resume</a>
+        <a href="assets/Medisetti_Jitendra_Durga_Prasad_Resume.pdf" download class="no-underline hover:text-blue-600 transition-colors">Resume</a>
         <span>·</span>
-        <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition-colors">GitHub</a>
+        <a href="https://github.com/jitendradurgaprasad" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-blue-600 transition-colors">GitHub</a>
         <span>·</span>
-        <a href="https://www.linkedin.com/in/medisetti-jitendra-durga-prasad-759a441b8" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition-colors">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/medisetti-jitendra-durga-prasad-759a441b8" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-blue-600 transition-colors">LinkedIn</a>
       </div>
     </div>
   </footer>
@@ -1324,27 +1348,24 @@
   <!-- CERTIFICATE LIGHTBOX MODAL -->
   <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 transition-opacity">
     <div class="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh] animate-scale-up">
-      <!-- Modal Header -->
       <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
         <div class="flex items-center gap-2.5">
           <i class="fa-solid fa-certificate text-blue-600 text-lg"></i>
-          <h3 id="modal-cert-title" class="font-bold text-slate-900 text-base sm:text-lg">Certificate Preview</h3>
+          <h3 id="modal-cert-title" class="font-heading font-bold text-slate-900 text-base sm:text-lg">Certificate Preview</h3>
         </div>
-        <button onclick="closeCertModal()" class="w-8 h-8 rounded-full bg-slate-200/80 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors" aria-label="Close modal">
+        <button onclick="closeCertModal()" class="w-8 h-8 rounded-full bg-slate-200/80 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors cursor-pointer" aria-label="Close modal">
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
 
-      <!-- Modal Body -->
       <div class="p-4 sm:p-6 overflow-auto flex-1 flex items-center justify-center bg-slate-100/50 min-h-[300px]">
         <img id="modal-cert-image" src="" alt="Certificate" class="hidden max-h-[70vh] w-auto max-w-full rounded-xl shadow-md object-contain">
         <iframe id="modal-cert-frame" src="" class="hidden w-full h-[65vh] rounded-xl border border-slate-200"></iframe>
       </div>
 
-      <!-- Modal Footer -->
       <div class="p-3 sm:p-4 border-t border-slate-100 bg-white flex items-center justify-between text-xs">
         <span class="text-slate-500 font-mono">Verified Credential</span>
-        <a id="modal-download-link" href="#" target="_blank" download class="font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors">
+        <a id="modal-download-link" href="#" target="_blank" download class="no-underline font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors">
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           <span>Open Full File</span>
         </a>

@@ -1,10 +1,15 @@
 /**
- * Portfolio Client Logic & Micro-Animations
+ * Portfolio Client Logic & Peak Micro-Animations
  * Candidate: Medisetti Jitendra Durga Prasad
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initAmbientCanvas();
+  initScrollProgress();
+  initScrollReveal();
+  initCounters();
+  initRoleRotator();
+  initSpotlightCards();
   initNavbarScroll();
   initSectionObserver();
   initMobileMenu();
@@ -29,15 +34,15 @@ function initAmbientCanvas() {
     height = canvas.height = window.innerHeight;
   });
 
-  const particleCount = Math.min(Math.floor((width * height) / 22000), 55);
+  const particleCount = Math.min(Math.floor((width * height) / 24000), 48);
   const particles = [];
 
   for (let i = 0; i < particleCount; i++) {
     particles.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
       radius: Math.random() * 1.5 + 1
     });
   }
@@ -45,7 +50,6 @@ function initAmbientCanvas() {
   function render() {
     ctx.clearRect(0, 0, width, height);
 
-    // Update and draw particles
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += p.vx;
@@ -56,21 +60,20 @@ function initAmbientCanvas() {
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(59, 130, 246, 0.22)';
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.2)';
       ctx.fill();
 
-      // Connect near particles
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dx = p.x - p2.x;
         const dy = p.y - p2.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (dist < 130) {
+        if (dist < 135) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(148, 163, 184, ${0.18 * (1 - dist / 130)})`;
+          ctx.strokeStyle = `rgba(148, 163, 184, ${0.18 * (1 - dist / 135)})`;
           ctx.lineWidth = 0.75;
           ctx.stroke();
         }
@@ -84,7 +87,126 @@ function initAmbientCanvas() {
 }
 
 /* ==========================================================================
-   2. Navbar Scroll Styling & Active Link Tracking
+   2. Top Reading Progress Bar
+   ========================================================================== */
+function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+  if (!bar) return;
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = `${Math.min(progress, 100)}%`;
+  }, { passive: true });
+}
+
+/* ==========================================================================
+   3. Scroll-Triggered Reveal Animations
+   ========================================================================== */
+function initScrollReveal() {
+  const reveals = document.querySelectorAll('.reveal');
+  if (!reveals.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  reveals.forEach((el) => observer.observe(el));
+}
+
+/* ==========================================================================
+   4. Animated KPI Counters
+   ========================================================================== */
+function initCounters() {
+  const counters = document.querySelectorAll('.counter');
+  if (!counters.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseFloat(el.getAttribute('data-target') || '0');
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 1100;
+        const start = performance.now();
+
+        function tick(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = (target * eased).toFixed(decimals);
+          el.textContent = `${val}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = `${target.toFixed(decimals)}${suffix}`;
+          }
+        }
+
+        requestAnimationFrame(tick);
+        observer.unobserve(el);
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  counters.forEach((c) => observer.observe(c));
+}
+
+/* ==========================================================================
+   5. Smooth Role Subtitle Rotator
+   ========================================================================== */
+function initRoleRotator() {
+  const el = document.getElementById('role-rotator');
+  if (!el) return;
+
+  const roles = [
+    'Computer Vision & YOLOv8',
+    'FastAPI & Next.js Systems',
+    'Geo-Spatial Intelligence',
+    'Data Analytics & ML'
+  ];
+  let idx = 0;
+
+  setInterval(() => {
+    el.style.opacity = '0';
+    setTimeout(() => {
+      idx = (idx + 1) % roles.length;
+      el.textContent = roles[idx];
+      el.style.opacity = '1';
+    }, 300);
+  }, 3200);
+}
+
+/* ==========================================================================
+   6. Spotlight Radial Cursor Glow on Cards
+   ========================================================================== */
+function initSpotlightCards() {
+  const cards = document.querySelectorAll('.spotlight-card');
+  cards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+}
+
+/* ==========================================================================
+   7. Navbar Scroll Styling & Active Link Tracking
    ========================================================================== */
 function initNavbarScroll() {
   const navbar = document.getElementById('navbar');
@@ -92,13 +214,13 @@ function initNavbarScroll() {
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 20) {
-      navbar.classList.add('shadow-md', 'py-3');
-      navbar.classList.remove('py-4');
+      navbar.classList.add('shadow-md', 'py-2.5');
+      navbar.classList.remove('py-3.5');
     } else {
-      navbar.classList.remove('shadow-md', 'py-3');
-      navbar.classList.add('py-4');
+      navbar.classList.remove('shadow-md', 'py-2.5');
+      navbar.classList.add('py-3.5');
     }
-  });
+  }, { passive: true });
 }
 
 function initSectionObserver() {
@@ -120,14 +242,14 @@ function initSectionObserver() {
         }
       });
     },
-    { threshold: 0.3 }
+    { threshold: 0.25 }
   );
 
   sections.forEach((sec) => observer.observe(sec));
 }
 
 /* ==========================================================================
-   3. Mobile Menu Toggle
+   8. Mobile Menu Toggle
    ========================================================================== */
 function initMobileMenu() {
   const btn = document.getElementById('mobile-menu-btn');
@@ -148,7 +270,7 @@ function initMobileMenu() {
 }
 
 /* ==========================================================================
-   4. Project Filtering
+   9. Project Filtering
    ========================================================================== */
 function initProjectFiltering() {
   const filterBtns = document.querySelectorAll('#project-filters .filter-btn');
@@ -165,10 +287,11 @@ function initProjectFiltering() {
         const cat = card.getAttribute('data-category') || '';
         if (filter === 'all' || cat.includes(filter)) {
           card.style.display = 'flex';
+          card.classList.add('revealed');
           card.style.opacity = '0';
-          setTimeout(() => {
+          requestAnimationFrame(() => {
             card.style.opacity = '1';
-          }, 50);
+          });
         } else {
           card.style.display = 'none';
         }
@@ -178,7 +301,7 @@ function initProjectFiltering() {
 }
 
 /* ==========================================================================
-   5. Certification Filtering
+   10. Certification Filtering
    ========================================================================== */
 function initCertFiltering() {
   const certBtns = document.querySelectorAll('#cert-filters .cert-filter-btn');
@@ -195,10 +318,11 @@ function initCertFiltering() {
         const cat = card.getAttribute('data-category') || '';
         if (filter === 'all' || cat.includes(filter)) {
           card.style.display = 'flex';
+          card.classList.add('revealed');
           card.style.opacity = '0';
-          setTimeout(() => {
+          requestAnimationFrame(() => {
             card.style.opacity = '1';
-          }, 50);
+          });
         } else {
           card.style.display = 'none';
         }
@@ -208,7 +332,7 @@ function initCertFiltering() {
 }
 
 /* ==========================================================================
-   6. Hero 3D Card Tilt Effect
+   11. Hero 3D Card Tilt Effect
    ========================================================================== */
 function initHeroTilt() {
   const card = document.querySelector('.hero-photo-card');
@@ -219,8 +343,8 @@ function initHeroTilt() {
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
 
-    const rotX = -(y / rect.height) * 12;
-    const rotY = (x / rect.width) * 12;
+    const rotX = -(y / rect.height) * 10;
+    const rotY = (x / rect.width) * 10;
 
     card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
   });
@@ -231,7 +355,7 @@ function initHeroTilt() {
 }
 
 /* ==========================================================================
-   7. Certificate Lightbox Modal
+   12. Certificate Lightbox Modal
    ========================================================================== */
 function openCertModal(title, fileUrl, type) {
   const modal = document.getElementById('cert-modal');
@@ -274,7 +398,6 @@ function closeCertModal() {
   frameEl.src = '';
 }
 
-// Close modal on escape or background click
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeCertModal();
 });
@@ -287,7 +410,7 @@ if (certModalEl) {
 }
 
 /* ==========================================================================
-   8. Clipboard Copy & Toast Feedback
+   13. Clipboard Copy & Toast Feedback
    ========================================================================== */
 function copyToClipboard(text, message) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -295,7 +418,6 @@ function copyToClipboard(text, message) {
       showToast(message || 'Copied to clipboard!');
     });
   } else {
-    // Fallback
     const textarea = document.createElement('textarea');
     textarea.value = text;
     document.body.appendChild(textarea);
@@ -322,7 +444,7 @@ function showToast(message) {
 }
 
 /* ==========================================================================
-   9. Direct Mail Client Form Handler
+   14. Direct Mail Client Form Handler
    ========================================================================== */
 function handleFormSubmit(e) {
   e.preventDefault();
