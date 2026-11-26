@@ -108,6 +108,16 @@ function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal');
   if (!reveals.length) return;
 
+  const revealVisible = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    reveals.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 60) {
+        el.classList.add('revealed');
+      }
+    });
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -117,10 +127,13 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
   );
 
   reveals.forEach((el) => observer.observe(el));
+  window.addEventListener('hashchange', () => setTimeout(revealVisible, 50));
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  revealVisible();
 }
 
 /* ==========================================================================
